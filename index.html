@@ -99,32 +99,9 @@
 
   
 
-        function addExercise(name, muscle) {
-            const exercise = {
-                id: Date.now(),
-                name,
-                muscle,
-                sets: [{ id: Date.now(), weight: '', reps: '', completed: false }]
-            };
-            currentWorkout.exercises.push(exercise);
-            renderCurrentExercises();
-            showToast(`${name} added!`);
-        }
-
-        function renderCurrentExercises() {
-            const container = document.getElementById('currentExercises');
-            container.innerHTML = currentWorkout.exercises.map((ex, exIndex) => `
-                <div class="card workout-exercise">
-                    <div class="workout-exercise-header">
-                        <div>
-                            <h3>${ex.name}</h3>
-                            <span class="badge">${ex.muscle}</span>
-                        </div>
-                        <button class="btn btn-danger" onclick="removeExercise(${exIndex})">🗑️</button>
-                    </div>
-                    ${ex.sets.map((set, setIndex) => `
-                        <div class="set-row ${set.completed ? 'completed' : ''}">
-                            <span style="color: #64748b; min-width: 50px;">Set $
+        
+     <script src="app.js"></script>
+              
 
 </body>
 </html>

@@ -7,7 +7,7 @@
 
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+            background: linear-gradient(135deg, #15096c 0%, #1e293b 50%, #ffffff 100%);
             min-height: 100vh;
             color: #fff;
             padding: 20px;
@@ -25,7 +25,7 @@
 
         header h1 {
             font-size: 2.5rem;
-            background: linear-gradient(90deg, #10b981, #14b8a6);
+            background: linear-gradient(90deg, #0f4086, #14b8a6);
             -webkit-text-fill-color: transparent;
             display: flex;
             align-items: center;
@@ -36,11 +36,11 @@
         .icon {
             width: 40px;
             height: 40px;
-            background: linear-gradient(135deg, #10b981, #0d9488);
             border-radius: 10px;
             display: flex;
             align-items: center;
             justify-content: center;
+            border-radius:10px;
             -webkit-text-fill-color: white;
         }
 

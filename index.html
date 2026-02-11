@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gym Workout Tracker</title>
+    <link rel="stylesheet" href="style.css">
+    
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>
+                <span class="icon">💪</span>
+                Gym Workout Tracker
+            </h1>
+        </header>
+
+        <!-- Stats Section -->
+        <div id="statsSection" class="stats">
+            <div class="stat-card">
+                <div class="number" id="totalWorkouts">0</div>
+                <div class="label">Workouts</div>
+            </div>
+            <div class="stat-card">
+                <div class="number" id="totalExercises">0</div>
+                <div class="label">Exercises</div>
+            </div>
+            <div class="stat-card">
+                <div class="number" id="totalSets">0</div>
+                <div class="label">Sets</div>
+            </div>
+            <div class="stat-card">
+                <div class="number" id="totalTime">0</div>
+                <div class="label">Hours</div>
+            </div>
+        </div>
+
+        <!-- Active Workout Section -->
+        <div id="activeWorkoutSection" class="hidden">
+            <div class="card">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+                    <h2>🔥 Active Workout</h2>
+                    <div>
+                        <button class="btn btn-danger" onclick="cancelWorkout()">Cancel</button>
+                        <button class="btn btn-success" onclick="finishWorkout()" style="margin-left: 10px;">Finish</button>
+                    </div>
+                </div>
+                <div class="timer" id="timer">00:00:00</div>
+            </div>
+
+            <!-- Add Exercise -->
+            <div class="card">
+                <h3 style="margin-bottom: 15px;">Add Exercise</h3>
+                <div class="filter-btns" id="filterBtns">
+                    <button class="filter-btn active" onclick="filterExercises('All')">All</button>
+                    <button class="filter-btn" onclick="filterExercises('Chest')">Chest</button>
+                    <button class="filter-btn" onclick="filterExercises('Back')">Back</button>
+                    <button class="filter-btn" onclick="filterExercises('Legs')">Legs</button>
+                    <button class="filter-btn" onclick="filterExercises('Shoulders')">Shoulders</button>
+                    <button class="filter-btn" onclick="filterExercises('Arms')">Arms</button>
+                    <button class="filter-btn" onclick="filterExercises('Core')">Core</button>
+                </div>
+                <div class="input-group">
+                    <input type="text" id="customExercise" placeholder="Add custom exercise...">
+                    <button class="btn btn-secondary" onclick="addCustomExercise()">+ Add</button>
+                </div>
+                <div class="exercise-grid" id="exerciseGrid"></div>
+            </div>
+
+            <!-- Current Exercises -->
+            <div id="currentExercises"></div>
+        </div>
+
+        <!-- Start Workout Section -->
+        <div id="startSection">
+            <div style="text-align: center; margin-bottom: 30px;">
+                <button class="btn btn-primary" style="font-size: 1.2rem; padding: 15px 40px;" onclick="startWorkout()">
+                    🚀 Start New Workout
+                </button>
+            </div>
+
+            <!-- Workout History -->
+            <div class="card">
+                <h2 style="margin-bottom: 20px;">Workout History</h2>
+                <div id="workoutHistory">
+                    <div class="empty-state">
+                        <div class="empty-state-icon">💪</div>
+                        <h3>No workouts yet</h3>
+                        <p style="color: #64748b; margin-top: 10px;">Start your fitness journey today!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+
+  
+
+        function addExercise(name, muscle) {
+            const exercise = {
+                id: Date.now(),
+                name,
+                muscle,
+                sets: [{ id: Date.now(), weight: '', reps: '', completed: false }]
+            };
+            currentWorkout.exercises.push(exercise);
+            renderCurrentExercises();
+            showToast(`${name} added!`);
+        }
+
+        function renderCurrentExercises() {
+            const container = document.getElementById('currentExercises');
+            container.innerHTML = currentWorkout.exercises.map((ex, exIndex) => `
+                <div class="card workout-exercise">
+                    <div class="workout-exercise-header">
+                        <div>
+                            <h3>${ex.name}</h3>
+                            <span class="badge">${ex.muscle}</span>
+                        </div>
+                        <button class="btn btn-danger" onclick="removeExercise(${exIndex})">🗑️</button>
+                    </div>
+                    ${ex.sets.map((set, setIndex) => `
+                        <div class="set-row ${set.completed ? 'completed' : ''}">
+                            <span style="color: #64748b; min-width: 50px;">Set $
+
+</body>
+</html>

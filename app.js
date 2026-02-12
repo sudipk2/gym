@@ -267,3 +267,19 @@
             renderWorkoutHistory();
             showToast('Workout deleted', true);
         }
+
+
+        // login page
+        function loginUser() {
+    const email = document.getElementById("email").value;
+    const password = document.getElementById("password").value;
+
+    // Simple validation (you can change values)
+    if (email === "admin@gmail.com" && password === "1234") {
+        window.location.href = "gym.html";  // Redirect
+        return false;
+    } else {
+        alert("Invalid login details");
+        return false;
+    }
+}

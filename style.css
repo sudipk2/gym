@@ -352,25 +352,6 @@
         }
         
 
-     .login-page{
-        display:flex;
-        justify-content:center ;
-        padding:15px;
-        align-items:center;
-        background-color:pink;
-        color:white;
-     }   
-
-     .note{
-        height:25px;
-        width:3002x;
-        border-radius:10px;
-        display:flex;
-        justify-content:space-between;
-        padding:3px;
-        color:black;
-     }
-
      
 
    

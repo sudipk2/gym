@@ -306,6 +306,6 @@
             localStorage.setItem("loginType", "facebook");
 
             alert("Facebook login successful (Demo)");
-            window.location.href = "index.html.html";
+            window.location.href = "index.html";
         }
   

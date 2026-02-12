@@ -269,17 +269,43 @@
         }
 
 
-        // login page
-        function loginUser() {
-    const email = document.getElementById("email").value;
-    const password = document.getElementById("password").value;
+     
+//   LOGIN LOGIC
+ 
+        function login() {
+            const email = document.getElementById("emailInput").value.trim();
+            const password = document.getElementById("passwordInput").value;
 
-    // Simple validation (you can change values)
-    if (email === "admin@gmail.com" && password === "1234") {
-        window.location.href = "gym.html";  // Redirect
-        return false;
-    } else {
-        alert("Invalid login details");
-        return false;
-    }
-}
+            if (!email.endsWith("@gmail.com")) {
+                alert("Only Gmail addresses are allowed");
+                return;
+            }
+
+            if (!/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)[^\s]{6,}$/.test(password)) {
+                alert("Password must be 6+ chars, include uppercase, lowercase, number, and no spaces");
+                return;
+            }
+
+            localStorage.setItem("loggedInUser", email);
+            localStorage.setItem("loginType", "normal");
+
+            window.location.href = "index.html";
+        }
+
+        function loginAsGuest() {
+            localStorage.setItem("loggedInUser", "Guest");
+            localStorage.setItem("loginType", "guest");
+
+            alert("Logged in as Guest");
+            window.location.href = "index.html";
+        }
+
+        function loginWithFacebook() {
+            // Demo Facebook login (no real auth)
+            localStorage.setItem("loggedInUser", "facebook_user@demo.com");
+            localStorage.setItem("loginType", "facebook");
+
+            alert("Facebook login successful (Demo)");
+            window.location.href = "index.html.html";
+        }
+  

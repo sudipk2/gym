@@ -2,49 +2,34 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Login Page</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | LifeTracker</title>
+
+    <!-- External CSS (your own styling file) -->
+    <link rel="stylesheet" href="login.css">
 </head>
-<body>
+
+<body class="login-page">
+    <body style="background: url('front.jpg') no-repeat center/cover;" >
+
     
 
-    <div class="login-container">
-        <h2>Login</h2>
+    <div class="login-box"><th>
+        <h2>LifeTracker Login</h2>
 
-        <form action="#">
-            
-            <div class="input-group">
-                <label for="email">Email</label><br>
-                <input type="email" id="email" name="email" placeholder="Enter your email" required>
-            </div>
+       <tr><p class="note">Gmail Address</p> <input  type="email" id="emailInput" placeholder="Enter Gmail address"></tr>
 
-            <br>
+        <tr><p class="note">Password</p> <input type="password" id="passwordInput" placeholder="Password (min 6 characters)"></tr>
 
-            <div class="input-group">
-                <label for="password">Password</label><br>
-                <input type="password" id="password" name="password" placeholder="Enter your password" required>
-            </div>
+       <tr><p class="node"><button onclick="login()">Login</button></p></tr> 
+        
 
-            <br>
+        <tr><p class="node"><button onclick="loginAsGuest()">Login as Guest</button></p></tr>
 
-            <div class="options">
-                <input type="checkbox" id="remember">
-                <label for="remember">Remember Me</label>
-            </div>
+        <tr><p class="node"><button onclick="loginWithFacebook()">Login with Facebook</button></p></tr>
 
-            <br>
-
-            <button type="submit">Login</button>
-
-            <p>
-                Don't have an account? 
-                <a href="#">Register</a>
-            </p>
-            <a href="index.html">Gym</a>
-
-        </form>
+        </th>
     </div>
-    <script src="app.js"></script>
+
 
 </body>
 </html>
